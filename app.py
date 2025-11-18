@@ -46,7 +46,7 @@ porcentaje = st.sidebar.number_input("Porcentaje (0.75 = 75%)", value=0.75)
 descuento = st.sidebar.number_input("Descuento (0.20 = 20%)", value=0.0)
 tasa_bcv = st.sidebar.number_input("Tasa BCV", value=1.0)
 
-if por porcentaje == 0:
+if porcentaje != 0:
     st.error("El porcentaje no puede ser 0.")
 else:
     precio = costo / porcentaje
@@ -78,5 +78,5 @@ else:
         data=to_write,
         file_name="resultado_calculadora.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    )
+
 
