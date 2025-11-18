@@ -39,6 +39,10 @@ if uploaded_file:
 else:
     df = None
 
+# ------------------------------
+#  VALORES MANUALES
+# ------------------------------
+
 st.sidebar.header("Valores Manuales")
 
 costo = st.sidebar.number_input("Costo", value=0.0)
@@ -46,26 +50,33 @@ porcentaje = st.sidebar.number_input("Porcentaje (0.75 = 75%)", value=0.75)
 descuento = st.sidebar.number_input("Descuento (0.20 = 20%)", value=0.0)
 tasa_bcv = st.sidebar.number_input("Tasa BCV", value=1.0)
 
-if porcentaje != 0:
-    st.error("El porcentaje no puede ser 0.")
+# ------------------------------
+#   CÁLCULOS
+# ------------------------------
+
+if porcentaje == 0:
+    st.error("⚠ El porcentaje NO puede ser 0.")
 else:
     precio = costo / porcentaje
     precio_descuento = precio * (1 - descuento)
-    ganancia = precio / tasa_bcv
+    ganancia = precio - costo
+    precio_bss = precio * tasa_bcv
 
     st.subheader("Resultados")
-    st.metric("Precio", f"{precio:,.4f}")
-    st.metric("Precio con descuento", f"{precio_descuento:,.4f}")
-    st.metric("Ganancia", f"{ganancia:,.4f}")
+    st.metric("Precio (USD)", f"{precio:,.2f}")
+    st.metric("Precio con descuento (USD)", f"{precio_descuento:,.2f}")
+    st.metric("Ganancia (USD)", f"{ganancia:,.2f}")
+    st.metric("Precio en Bs", f"{precio_bss:,.2f}")
 
     result = pd.DataFrame({
         "Costo": [costo],
-        "Porcentaje": [porcentaje],
+        "Porcentaje aplicado": [porcentaje],
         "Descuento": [descuento],
-        "Precio": [precio],
-        "Precio con descuento": [precio_descuento],
+        "Precio USD": [precio],
+        "Precio con descuento USD": [precio_descuento],
+        "Ganancia USD": [ganancia],
         "Tasa BCV": [tasa_bcv],
-        "Ganancia": [ganancia]
+        "Precio Bs": [precio_bss],
     })
 
     to_write = io.BytesIO()
@@ -78,5 +89,6 @@ else:
         data=to_write,
         file_name="resultado_calculadora.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
 
 
