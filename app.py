@@ -90,5 +90,3 @@ else:
         file_name="resultado_calculadora.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
-
-
